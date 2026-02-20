@@ -1,0 +1,236 @@
+// --- 1. SHARED VARIABLES & MIXINS ---
+$col-blue: #0078b7;
+$col-orange: #ff8c42;
+$col-black: #1a1a1a;
+$col-white: #ffffff;
+$col-gray-light: #f3f4f6;
+$brutal-shadow: 8px 8px 0px $col-black;
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// --- 2. GLOBAL POSTS COMPONENTS (Dipakai di Index & Form) ---
+.dashboard-card {
+    background: $col-white;
+    border: 3px solid $col-black;
+    box-shadow: $brutal-shadow;
+    border-radius: 28px;
+    padding: 2.5rem;
+}
+
+.btn-brutal {
+    background: $col-orange;
+    color: $col-white;
+    border: 3px solid $col-black;
+    padding: 14px 28px;
+    border-radius: 14px;
+    font-weight: 900;
+    font-size: 1rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 1px;
+    box-shadow: 6px 6px 0px $col-black;
+    cursor: pointer;
+    transition: $transition;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    &:hover {
+        transform: translate(-4px, -4px);
+        box-shadow: 10px 10px 0px $col-black;
+    }
+
+    &:active {
+        transform: translate(2px, 2px);
+        box-shadow: 0px 0px 0px;
+    }
+}
+
+// --- 3. INDEX PAGE STYLE (#sec-posts-index) ---
+#sec-posts-index {
+    padding-bottom: 3rem;
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2.5rem;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+
+        .title-group {
+            h3 { font-size: 1.8rem; font-weight: 900; margin: 0; text-transform: uppercase; }
+            p { margin: 5px 0 0; color: #6b7280; font-size: 0.95rem; }
+        }
+    }
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+
+            th {
+                text-align: left;
+                padding: 1.2rem 1rem;
+                font-size: 0.85rem;
+                text-transform: uppercase;
+                color: #9ca3af;
+                border-bottom: 3px solid $col-gray-light;
+            }
+
+            td {
+                padding: 1.5rem 1rem;
+                border-bottom: 1px solid $col-gray-light;
+                vertical-align: middle;
+                font-weight: 600;
+            }
+        }
+    }
+
+    .post-thumb-mini {
+        width: 100px;
+        height: 60px;
+        border: 2.5px solid $col-black;
+        border-radius: 12px;
+        overflow: hidden;
+        background: $col-gray-light;
+        img { width: 100%; height: 100%; object-fit: cover; }
+    }
+
+    .actions {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+
+        .btn-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: 2.5px solid $col-black;
+            background: $col-white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: $transition;
+            text-decoration: none;
+            color: $col-black;
+
+            span { font-size: 1.4rem; font-weight: bold; }
+            &.edit:hover { background: $col-blue; color: white; transform: translate(-3px, -3px); box-shadow: 4px 4px 0px $col-black; }
+            &.delete:hover { background: #ff4757; color: white; transform: translate(-3px, -3px); box-shadow: 4px 4px 0px $col-black; }
+        }
+    }
+}
+
+// --- 4. CREATE & EDIT FORM STYLE (#sec-posts-form) ---
+#sec-posts-form {
+    padding-bottom: 4rem;
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 3rem;
+        
+        h3 { font-weight: 900; font-size: 1.8rem; margin: 0; text-transform: uppercase; }
+        .btn-back {
+            text-decoration: none; color: $col-black; font-weight: 800;
+            display: flex; align-items: center; gap: 8px;
+            &:hover { color: $col-blue; }
+        }
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 3rem;
+        align-items: start;
+
+        @media (max-width: 1150px) { grid-template-columns: 1fr; }
+    }
+
+    .form-group {
+        margin-bottom: 2.5rem;
+        label { 
+            display: block; font-weight: 900; text-transform: uppercase; 
+            font-size: 0.9rem; margin-bottom: 12px; letter-spacing: 0.5px;
+        }
+        
+        input[type="text"] {
+            width: 100%; padding: 18px; border: 3px solid $col-black;
+            border-radius: 16px; font-size: 1.1rem; font-weight: 600;
+            background: #fafafa; outline: none; transition: $transition;
+            &:focus { border-color: $col-blue; box-shadow: 6px 6px 0px $col-black; transform: translate(-2px, -2px); background: white; }
+        }
+    }
+
+    // --- CKEDITOR CUSTOM STYLE ---
+    .editor-wrapper {
+        .ck-editor__editable {
+            min-height: 500px;
+            border: 3px solid $col-black !important;
+            border-radius: 0 0 18px 18px !important;
+            padding: 1.5rem 2.5rem !important;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        .ck-toolbar {
+            border: 3px solid $col-black !important;
+            border-bottom: none !important;
+            border-radius: 18px 18px 0 0 !important;
+            background: $col-gray-light !important;
+            padding: 0.5rem !important;
+        }
+    }
+
+    // --- SIDEBAR SETTINGS ---
+    .col-side {
+        .side-sticky {
+            position: sticky;
+            top: 120px;
+        }
+
+        .image-upload-box {
+            background: #ffffff;
+            border: 3px dashed #ddd;
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            transition: $transition;
+
+            &:hover { border-color: $col-blue; border-style: solid; background: #f0f7ff; }
+
+            .preview-box {
+                width: 100%; height: 180px; border-radius: 16px;
+                border: 2px solid $col-black; overflow: hidden; margin-bottom: 1.5rem;
+                background: #eee;
+                img { width: 100%; height: 100%; object-fit: cover; }
+            }
+
+            input[type="file"] { 
+                width: 100%; font-size: 0.85rem; cursor: pointer;
+                &::-webkit-file-upload-button {
+                    background: $col-black; color: white; border: none;
+                    padding: 8px 15px; border-radius: 8px; font-weight: 700;
+                    margin-right: 10px; cursor: pointer;
+                }
+            }
+            .help-text { font-size: 0.8rem; color: #9ca3af; margin-top: 15px; font-weight: 500; }
+        }
+
+        .w100 { width: 100%; margin-top: 2rem; }
+    }
+}
+
+// --- EMPTY STATE ---
+.empty-state {
+    text-align: center !important;
+    padding: 6rem 1rem !important;
+    color: #9ca3af;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+

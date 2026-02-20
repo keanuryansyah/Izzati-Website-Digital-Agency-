@@ -1,0 +1,211 @@
+// VARIABLES (Pastikan senada dengan brand Anda)
+$col-blue: #0078b7;
+$col-orange: #ff8c42;
+$col-black: #1a1a1a;
+$col-white: #ffffff;
+$col-bg: #f5f6f7;
+$brutal-shadow: 10px 10px 0px $col-black;
+
+#sec-login {
+    min-height: 100vh;
+    background-color: $col-bg;
+    // Tambahkan pattern titik-titik kecil agar background tidak polos
+    background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
+    background-size: 30px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+
+    .content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2.5rem;
+        width: 100%;
+        max-width: 450px;
+        padding: 20px;
+        margin: 0 auto;
+    }
+
+    .login-form {
+        background: $col-white;
+        width: 100%;
+        padding: 3rem 2.5rem;
+        border: 3px solid $col-black;
+        border-radius: 25px;
+        box-shadow: $brutal-shadow;
+        display: flex;
+        flex-direction: column;
+        gap: 1.8rem;
+        position: relative;
+
+        & > span {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: $col-black;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .wrapper {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+
+            label {
+                position: absolute;
+                left: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                font-weight: 600;
+                color: #aaa;
+                pointer-events: none;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                background: white;
+                padding: 0 5px;
+
+                &.active {
+                    top: 0;
+                    font-size: 0.85rem;
+                    color: $col-blue;
+                    font-weight: 800;
+                }
+            }
+
+            input {
+                width: 100%;
+                padding: 15px;
+                border: 2px solid $col-black;
+                border-radius: 12px;
+                font-size: 1rem;
+                font-weight: 500;
+                color: $col-black;
+                outline: none;
+                transition: all 0.2s ease;
+
+                &:focus {
+                    border-color: $col-blue;
+                    box-shadow: 4px 4px 0px $col-blue;
+                }
+            }
+
+            .see-hide {
+                position: absolute;
+                right: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                font-size: 0.75rem;
+                font-weight: 800;
+                text-transform: uppercase;
+                color: $col-blue;
+                cursor: pointer;
+                user-select: none;
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 15px;
+            border: 2px solid $col-black;
+            border-radius: 12px;
+            background-color: #eee; // Warna saat disabled
+            color: #888;
+            font-size: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: not-allowed;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+
+            &.active {
+                background-color: $col-orange;
+                color: white;
+                cursor: pointer;
+                box-shadow: 5px 5px 0px $col-black;
+
+                &:hover {
+                    transform: translate(-2px, -2px);
+                    box-shadow: 7px 7px 0px $col-black;
+                }
+
+                &:active {
+                    transform: translate(3px, 3px);
+                    box-shadow: 0px 0px 0px $col-black;
+                }
+            }
+
+            .loader {
+                width: 20px;
+                height: 20px;
+                border: 3px solid rgba(255, 255, 255, 0.3);
+                border-top: 3px solid white;
+                border-radius: 50%;
+                animation: spin 0.8s linear infinite;
+                &.hidden { display: none; }
+            }
+
+            .btn-text.hidden {
+                display: none;
+            }
+        }
+
+        // ERROR MESSAGE STYLING
+        .error-msg {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff5f5;
+            border: 2px solid #feb2b2;
+            padding: 12px;
+            border-radius: 10px;
+            color: #c53030;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transform: translateY(10px);
+            opacity: 0;
+            transition: all 0.3s ease;
+
+            &.show {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            &.hidden { display: none; }
+
+            span.material-symbols-outlined {
+                font-size: 1.2rem;
+            }
+        }
+    }
+}
+
+// ANIMATIONS
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+// Responsivitas
+@media (max-width: 500px) {
+    #sec-login .login-form {
+        padding: 2.5rem 1.5rem;
+        box-shadow: 6px 6px 0px $col-black;
+    }
+}

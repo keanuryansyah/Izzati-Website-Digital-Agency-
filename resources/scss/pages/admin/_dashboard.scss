@@ -1,0 +1,181 @@
+// --- VARIABLES (Gunakan yang sama dengan sidebar) ---
+$col-blue: #0078b7;
+$col-orange: #ff8c42;
+$col-black: #1a1a1a;
+$col-white: #ffffff;
+$col-bg: #f3f4f6;
+$brutal-shadow: 8px 8px 0px $col-black;
+
+#sec-dashboard {
+    padding-bottom: 3rem;
+
+    // --- STATS GRID ---
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+
+        .stat-card {
+            background: $col-white;
+            border: 3px solid $col-black;
+            box-shadow: $brutal-shadow;
+            border-radius: 20px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            transition: all 0.2s ease;
+
+            &:hover {
+                transform: translate(-4px, -4px);
+                box-shadow: 12px 12px 0px $col-black;
+            }
+
+            .stat-icon {
+                width: 60px;
+                height: 60px;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 2px solid $col-black;
+                color: $col-white;
+
+                span { font-size: 2rem; }
+                &.blue { background: $col-blue; }
+                &.orange { background: $col-orange; }
+                &.black { background: $col-black; }
+            }
+
+            .stat-info {
+                p { margin: 0; font-size: 0.85rem; font-weight: 600; color: #6b7280; text-transform: uppercase; }
+                h3 { margin: 0; font-size: 1.8rem; font-weight: 900; color: $col-black; }
+            }
+        }
+    }
+
+    // --- DASHBOARD CARD (TABLE CONTAINER) ---
+    .dashboard-card {
+        background: $col-white;
+        border: 3px solid $col-black;
+        box-shadow: $brutal-shadow;
+        border-radius: 24px;
+        padding: 2rem;
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+
+            .title-group {
+                h3 { font-size: 1.5rem; font-weight: 900; margin: 0; text-transform: uppercase; }
+                p { margin: 5px 0 0; color: #6b7280; font-size: 0.95rem; }
+            }
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            
+            table {
+                width: 100%;
+                border-collapse: collapse;
+
+                th {
+                    text-align: left;
+                    padding: 1rem;
+                    font-size: 0.8rem;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    color: #9ca3af;
+                    border-bottom: 2px solid #f3f4f6;
+                }
+
+                td {
+                    padding: 1.2rem 1rem;
+                    border-bottom: 1px solid #f9fafb;
+                    vertical-align: middle;
+                    color: $col-black;
+                }
+            }
+        }
+    }
+}
+
+// --- UTILITIES / REUSABLE COMPONENTS ---
+.content-cell {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 700;
+    
+    .img-mini {
+        width: 45px;
+        height: 45px;
+        background: #f3f4f6;
+        border-radius: 10px;
+        border: 2px solid $col-black;
+        overflow: hidden;
+        img { width: 100%; height: 100%; object-fit: cover; }
+    }
+}
+
+.badge {
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    border: 2px solid $col-black;
+    display: inline-block;
+
+    &.blue { background: rgba($col-blue, 0.1); color: $col-blue; }
+    &.orange { background: rgba($col-orange, 0.1); color: $col-orange; }
+}
+
+.action-btns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+
+    .btn-action {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        border: 2px solid $col-black;
+        background: $col-white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+        text-decoration: none;
+        color: $col-black;
+
+        span { font-size: 1.2rem; }
+        &.edit:hover { background: $col-blue; color: $col-white; }
+        &.delete:hover { background: #ff4757; color: $col-white; }
+    }
+}
+
+// --- EMPTY STATE ---
+.empty-state {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: #9ca3af;
+
+    span {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        display: block;
+        opacity: 0.5;
+    }
+
+    p {
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin: 0;
+    }
+}

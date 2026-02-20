@@ -1,0 +1,238 @@
+// --- 1. VARIABLES (Brutal Identity) ---
+$col-blue: #0078b7;
+$col-orange: #ff8c42;
+$col-black: #1a1a1a;
+$col-white: #ffffff;
+$col-gray-light: #f3f4f6;
+$brutal-shadow: 8px 8px 0px $col-black;
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// --- 2. TABLE & DASHBOARD CARD ---
+#sec-portfolios {
+    .dashboard-card {
+        background: $col-white;
+        border: 3px solid $col-black;
+        box-shadow: $brutal-shadow;
+        border-radius: 24px;
+        padding: 2.5rem;
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            flex-direction: column;
+            align-items: start;
+            gap: 2rem;
+
+            .title-group {
+                h3 { font-size: 2rem; font-weight: 900; margin: 0; text-transform: uppercase; }
+                p { margin: 5px 0 0; color: #6b7280; font-size: 1rem; }
+            }
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                th { 
+                    text-align: left; 
+                    padding: 1.2rem 1rem; 
+                    font-size: 0.85rem; 
+                    text-transform: uppercase; 
+                    color: #9ca3af; 
+                    border-bottom: 3px solid $col-gray-light; 
+                }
+                td { 
+                    padding: 1.5rem 1rem; 
+                    border-bottom: 1px solid $col-gray-light; 
+                    vertical-align: middle; 
+                    font-weight: 600; 
+                }
+            }
+        }
+    }
+
+    .portfolio-img-wrapper {
+        width: 120px;
+        height: 80px;
+        border: 2px solid $col-black;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 4px 4px 0px $col-black;
+        background: $col-gray-light;
+        img { width: 100%; height: 100%; object-fit: cover; }
+    }
+
+    .content-info {
+        strong { display: block; color: $col-blue; font-size: 0.95rem; margin-bottom: 4px; }
+        p { margin: 0; font-size: 0.85rem; color: #6b7280; font-weight: 400; }
+    }
+
+    .badge {
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        border: 2px solid $col-black;
+        background: rgba($col-blue, 0.1);
+        color: $col-blue;
+    }
+
+    .action-btns {
+        display: flex; 
+        justify-content: flex-end; 
+        gap: 12px;
+        button {
+            width: 42px; height: 42px; border: 2px solid $col-black; border-radius: 10px;
+            background: $col-white; cursor: pointer; transition: $transition;
+            display: flex; align-items: center; justify-content: center;
+            span { font-size: 1.4rem; }
+            &.edit:hover { background: $col-blue; color: $col-white; transform: translate(-2px, -2px); box-shadow: 4px 4px 0px $col-black; }
+            &.delete:hover { background: #ff4757; color: $col-white; transform: translate(-2px, -2px); box-shadow: 4px 4px 0px $col-black; }
+        }
+    }
+}
+
+// --- 3. UNIVERSAL FORM STYLING (The "Keren" Part) ---
+.form-group {
+    margin-bottom: 2rem;
+
+    label {
+        display: block;
+        font-weight: 800;
+        margin-bottom: 12px;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        color: $col-black;
+    }
+
+    // Konsistensi untuk semua Input (Text, URL), Select, dan Textarea
+    input[type="text"],
+    input[type="url"],
+    input[type="email"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 16px;
+        border: 3px solid $col-black; // Border tebal 3px
+        border-radius: 16px;
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        background: $col-gray-light;
+        color: $col-black;
+        transition: $transition;
+        outline: none;
+
+        &::placeholder { color: #9ca3af; font-weight: 400; }
+
+        &:focus {
+            background: #ffffff;
+            border-color: $col-blue;
+            box-shadow: 6px 6px 0px $col-black; // Hard shadow saat fokus
+            transform: translate(-2px, -2px);
+        }
+    }
+
+    // Khusus Select (Hapus default browser arrow, ganti custom)
+    select {
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1.2rem center;
+        background-size: 1.2em;
+        cursor: pointer;
+        padding-right: 3rem;
+    }
+
+    // Custom File Input Styling
+    input[type="file"] {
+        width: 100%;
+        padding: 12px;
+        border: 3px dashed $col-black;
+        border-radius: 16px;
+        background: #fafafa;
+        cursor: pointer;
+        &::file-selector-button {
+            border: 2px solid $col-black;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background-color: $col-black;
+            color: $col-white;
+            font-weight: 700;
+            margin-right: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+            &:hover { background: $col-blue; }
+        }
+    }
+}
+
+// --- 4. MODAL SYSTEM ---
+.modal {
+    display: none;
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(26, 26, 26, 0.85);
+    z-index: 2000; align-items: center; justify-content: center;
+    backdrop-filter: blur(10px);
+    padding: 20px;
+
+    .modal-content {
+        background: $col-white;
+        border: 3px solid $col-black;
+        box-shadow: 20px 20px 0px $col-black;
+        width: 100%; max-width: 550px;
+        padding: 3rem; border-radius: 32px;
+        animation: brutalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+    }
+}
+
+.modal-header {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem;
+    h3 { font-size: 2rem; font-weight: 900; text-transform: uppercase; letter-spacing: -1px; }
+    .close { 
+        width: 40px; height: 40px; border: 2px solid $col-black; border-radius: 10px;
+        display: flex; align-items: center; justify-content: center; font-size: 2rem;
+        cursor: pointer; transition: $transition;
+        &:hover { background: $col-orange; color: white; transform: rotate(90deg); }
+    }
+}
+
+// --- 5. BUTTON PUBLISH (Orange Action) ---
+.btn-brutal {
+    background: $col-orange;
+    color: $col-white;
+    border: 3px solid $col-black;
+    padding: 18px 30px;
+    border-radius: 16px;
+    font-weight: 900;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 6px 6px 0px $col-black;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+    display: inline-flex; align-items: center; justify-content: center;
+
+    &:hover {
+        transform: translate(-4px, -4px);
+        box-shadow: 10px 10px 0px $col-black;
+        background: darken($col-orange, 5%);
+    }
+    &:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px $col-black; }
+}
+
+@keyframes brutalPop {
+    0% { transform: scale(0.8) translateY(50px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.current-img {
+    width: 100px; height: 100px; border: 3px solid $col-black; border-radius: 16px;
+    margin-bottom: 15px; overflow: hidden;
+    img { width: 100%; height: 100%; object-fit: cover; }
+}

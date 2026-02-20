@@ -1,0 +1,87 @@
+// @use "base/variables";
+@use "../base/variables";
+
+.btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .6rem 1rem;
+  font-weight: 500;
+  border-radius: 16px;
+  transition: all 0.2s ease;
+  z-index: 1;
+  width: max-content;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
+  // font-family: "Orbitron", sans-serif;
+  font-family: 'Sink', sans-serif;
+  letter-spacing: 1px;
+
+  font-optical-sizing: auto;
+  font-style: normal;
+
+
+  // &::before {
+  //   content: "";
+  //   position: absolute;
+  //   top: 8px;
+  //   left: 8px;
+  //   width: 100%;
+  //   height: 100%;
+  //   border: 2px solid variables.$col_black;
+  //   border-radius: 32px;
+  //   background-color: transparent;
+
+  //   z-index: -1;
+  //   transform: translateZ(-1px);
+  //   transition: all 0.2s ease;
+  // }
+
+  // &:hover {
+  //   transform: translate(3px, 3px);
+
+  //   &::before {
+  //     top: 3px;
+  //     left: 3px;
+  //   }
+  // }
+
+  // &:active {
+  //   transform: translate(6px, 6px);
+
+  //   &::before {
+  //     top: 0px;
+  //     left: 0px;
+  //   }
+  // }
+}
+
+.btn-orange {
+  background-color: variables.$col_orange;
+  color: variables.$col_white;
+
+  // border: 2px solid variables.$col_black;
+  &:hover {
+    background-color: variables.$col_blue;
+  }
+}
+
+.btn-blue {
+  background-color: variables.$col_blue;
+  color: variables.$col_white;
+  // border: 2px solid variables.$col_black;
+}
+
+.btn-transparent {
+  background-color: variables.$col_white;
+  // border: 2px solid variables.$col_black;
+  color: variables.$col_black;
+
+  &:hover {
+    background-color: variables.$col-orange;
+    color: #ffffff;
+  }
+}

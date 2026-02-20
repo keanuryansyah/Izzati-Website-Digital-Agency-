@@ -1,0 +1,284 @@
+// --- VARIABLES (Pastikan warna brand Anda tersedia) ---
+$col-blue: #0078b7;
+$col-orange: #ff8c42;
+$col-black: #1a1a1a;
+$col-white: #ffffff;
+$col-gray-light: #f3f4f6;
+$brutal-shadow: 8px 8px 0px $col-black;
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+#sec-services {
+    .dashboard-card {
+        background: $col-white;
+        border: 3px solid $col-black;
+        box-shadow: $brutal-shadow;
+        border-radius: 24px;
+        padding: 2.5rem;
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+            flex-direction: column;
+            align-items: start;
+            gap: 2rem;
+
+            .title-group {
+                h3 { font-size: 2rem; font-weight: 900; margin: 0; text-transform: uppercase; }
+                p { margin: 5px 0 0; color: #6b7280; font-size: 1rem; }
+            }
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            
+            table {
+                width: 100%;
+                border-collapse: collapse;
+
+                th {
+                    text-align: left;
+                    padding: 1.2rem 1rem;
+                    font-size: 0.85rem;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    color: #9ca3af;
+                    border-bottom: 3px solid $col-gray-light;
+                }
+
+                td {
+                    padding: 1.5rem 1rem;
+                    border-bottom: 1px solid $col-gray-light;
+                    vertical-align: middle;
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+
+    .img-preview {
+        width: 60px;
+        height: 60px;
+        border: 2px solid $col-black;
+        border-radius: 14px;
+        overflow: hidden;
+        background: $col-gray-light;
+        img { width: 100%; height: 100%; object-fit: cover; }
+    }
+
+    .truncate {
+        max-width: 350px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: #4b5563;
+        font-weight: 400;
+    }
+
+    .action-btns {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+
+        button {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            border: 2px solid $col-black;
+            background: $col-white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: $transition;
+
+            span { font-size: 1.4rem; }
+            
+            &.edit:hover { 
+                background: $col-blue; 
+                color: $col-white;
+                transform: translate(-2px, -2px);
+                box-shadow: 4px 4px 0px $col-black;
+            }
+            
+            &.delete:hover { 
+                background: #ff4757; 
+                color: $col-white;
+                transform: translate(-2px, -2px);
+                box-shadow: 4px 4px 0px $col-black;
+            }
+        }
+    }
+}
+
+// --- MODAL SYSTEM REFINED ---
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 26, 26, 0.85); // Lebih pekat
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px); // Blur lebih mewah
+    padding: 20px;
+
+    .modal-content {
+        background: $col-white;
+        border: 3px solid $col-black;
+        box-shadow: 20px 20px 0px $col-black; // Shadow lebih berani
+        width: 100%;
+        max-width: 550px;
+        padding: 3rem;
+        border-radius: 32px;
+        animation: brutalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+
+    h3 {
+        font-size: 2rem;
+        font-weight: 900;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: -1px;
+    }
+
+    .close {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: 900;
+        cursor: pointer;
+        border: 2px solid $col-black;
+        border-radius: 10px;
+        transition: $transition;
+        
+        &:hover {
+            background: $col-orange;
+            color: $col-white;
+            transform: rotate(90deg);
+        }
+    }
+}
+
+// --- FORM ELEMENTS REFINED ---
+.form-group {
+    margin-bottom: 2rem;
+
+    label {
+        display: block;
+        font-weight: 800;
+        margin-bottom: 12px;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        color: $col-black;
+    }
+
+    input[type="text"],
+    textarea {
+        width: 100%;
+        padding: 16px;
+        border: 3px solid $col-black;
+        border-radius: 16px;
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        background: $col-gray-light;
+        transition: $transition;
+
+        &:focus {
+            outline: none;
+            background: $col-white;
+            border-color: $col-blue;
+            box-shadow: 6px 6px 0px $col-black;
+            transform: translate(-2px, -2px);
+        }
+    }
+
+    // Custom File Input Styling
+    input[type="file"] {
+        width: 100%;
+        padding: 12px;
+        border: 3px dashed $col-black;
+        border-radius: 16px;
+        background: #fafafa;
+        cursor: pointer;
+
+        &::file-selector-button {
+            border: 2px solid $col-black;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background-color: $col-black;
+            color: $col-white;
+            font-weight: 700;
+            margin-right: 15px;
+            cursor: pointer;
+            transition: $transition;
+
+            &:hover { background: $col-blue; }
+        }
+    }
+}
+
+.current-img {
+    width: 100px;
+    height: 100px;
+    border: 3px solid $col-black;
+    border-radius: 16px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+// --- BUTTON BRUTAL (REVISED) ---
+.btn-brutal {
+    background: $col-orange;
+    color: $col-white;
+    border: 3px solid $col-black;
+    padding: 18px 30px;
+    border-radius: 16px;
+    font-weight: 900;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 6px 6px 0px $col-black;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+        transform: translate(-4px, -4px);
+        box-shadow: 10px 10px 0px $col-black;
+        background: darken($col-orange, 5%);
+    }
+
+    &:active {
+        transform: translate(2px, 2px);
+        box-shadow: 0px 0px 0px $col-black;
+    }
+}
+
+// --- ANIMATIONS ---
+@keyframes brutalPop {
+    0% { transform: scale(0.8) translateY(50px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+// --- UTILITIES ---
+.w100 { width: 100%; }

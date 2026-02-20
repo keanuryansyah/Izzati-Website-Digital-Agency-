@@ -1,0 +1,59 @@
+@use "base/variables";
+// GLOBAL STYLES
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: variables.$font-primary;
+  line-height: 1.6;
+  overflow: auto !important;
+}
+
+// html.lenis, html.lenis body {
+//   height: 5000px;
+// }
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+section,
+.section {
+  width: 100%;
+  padding: 0 20px;
+}
+
+.container {
+  width: 1380px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.w100 {
+  width: 100%;
+}
+
+.h100 {
+  height: 100%;
+}
+
+
+.section-height {
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+}
